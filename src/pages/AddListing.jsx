@@ -57,6 +57,14 @@ export default function AddListing() {
     if (insertError) {
       setError(insertError.message);
     } else {
+      // Analytics: Conversion tracking for adding a listing
+      if (window.dataLayer) {
+        window.dataLayer.push({
+          event: 'add_listing_success',
+          category_id: parseInt(categoryId),
+          price: parseFloat(price)
+        });
+      }
       navigate('/');
     }
     

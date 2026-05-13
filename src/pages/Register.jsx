@@ -41,6 +41,14 @@ export default function Register() {
 
       if (profileError) {
         console.error("Błąd podczas tworzenia profilu:", profileError.message);
+      } else {
+        // Analytics: Conversion tracking for successful registration
+        if (window.dataLayer) {
+          window.dataLayer.push({
+            event: 'register_success',
+            user_id: data.user.id
+          });
+        }
       }
       
       navigate('/');
